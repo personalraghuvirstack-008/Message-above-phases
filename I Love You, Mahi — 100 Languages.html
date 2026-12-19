@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You, Mahi — 100 Languages</title>
+  <style>
+    :root {
+      --bg-1: #eef2ff;
+      --bg-2: #e0e7ff;
+      --bg-3: #f3e8ff;
+      --bg-4: #dbeafe;
+      --purple-deep: #4c1d95;
+      --purple-main: #7c3aed;
+      --purple-soft: #a78bfa;
+      --indigo-main: #4f46e5;
+      --blue-main: #3b82f6;
+      --blue-soft: #93c5fd;
+      --text-main: #2e1065;
+      --text-muted: #5b5280;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(139, 92, 246, 0.22);
+      --shadow-soft: 0 8px 24px rgba(99, 102, 241, 0.12);
+      --shadow-hover: 0 18px 38px rgba(109, 40, 217, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI Rounded", "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-3) 38%, var(--bg-2) 70%, var(--bg-4) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+
+    /* Dreamy pastel glowing orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .bg-orb.orb-1 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #c4b5fd, #818cf8);
+      top: -110px;
+      left: -90px;
+    }
+
+    .bg-orb.orb-2 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, #93c5fd, #a78bfa);
+      bottom: -140px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .bg-orb.orb-3 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, #ddd6fe, #60a5fa);
+      top: 42%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.35;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -22px) scale(1.08); }
+    }
+
+    /* Subtle drifting hearts layer */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.1rem;
+      opacity: 0;
+      animation: riseHeart linear infinite;
+      user-select: none;
+    }
+
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(28px) rotate(18deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Main layout container */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.2rem;
+      padding: 2.2rem 1.5rem 2rem;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(167, 139, 250, 0.35);
+      border-radius: 32px;
+      box-shadow: 0 14px 40px rgba(99, 102, 241, 0.12);
+      position: relative;
+    }
+
+    .hero-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ede9fe, #dbeafe);
+      border: 1.5px solid rgba(139, 92, 246, 0.28);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.16);
+      margin-bottom: 1rem;
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      background: linear-gradient(110deg, #5b21b6 0%, #6366f1 48%, #2563eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 2vw, 1.12rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.35rem;
+      line-height: 1.55;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4c1d95;
+      background: linear-gradient(135deg, #ede9fe, #dbeafe);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      width: min(290px, 100%);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.6rem 1rem 0.6rem 2.35rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(129, 140, 248, 0.35);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input::placeholder {
+      color: #8b82ad;
+    }
+
+    .search-box input:focus {
+      border-color: var(--purple-main);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #7c3aed;
+      pointer-events: none;
+    }
+
+    .btn-surprise {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #3b82f6 100%);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.32);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-surprise:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-surprise:active {
+      transform: scale(0.98);
+    }
+
+    /* Grid of 100 love cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 1.35rem 1.15rem;
+      padding-top: 1rem;
+    }
+
+    .love-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 118px;
+      padding: 1.55rem 1.15rem 1.35rem;
+      border-radius: 22px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition:
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.28s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+      outline: none;
+      z-index: 1;
+    }
+
+    .love-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(96, 165, 250, 0.14));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .love-card:hover,
+    .love-card:focus-visible,
+    .love-card.is-highlighted {
+      transform: translateY(-7px) scale(1.025);
+      border-color: rgba(99, 102, 241, 0.65);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-hover);
+      z-index: 20;
+    }
+
+    .love-card:hover::before,
+    .love-card:focus-visible::before,
+    .love-card.is-highlighted::before {
+      opacity: 1;
+    }
+
+    .card-index {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #818cf8;
+      background: rgba(238, 242, 255, 0.9);
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .card-heart {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.85rem;
+      color: #a78bfa;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+      user-select: none;
+    }
+
+    .love-card:hover .card-heart,
+    .love-card:focus-visible .card-heart,
+    .love-card.is-highlighted .card-heart {
+      transform: scale(1.32) rotate(-10deg);
+      color: #6366f1;
+    }
+
+    .phrase {
+      position: relative;
+      z-index: 1;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    /* Pure CSS hover tooltip showing the language */
+    .lang-tooltip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translateX(-50%) translateY(8px) scale(0.9);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 55%, #2563eb 100%);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.36);
+      transition:
+        opacity 0.22s ease,
+        transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+        visibility 0.22s ease;
+      z-index: 30;
+    }
+
+    .lang-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: #4f46e5 transparent transparent transparent;
+    }
+
+    .love-card:hover .lang-tooltip,
+    .love-card:focus-visible .lang-tooltip,
+    .love-card.is-highlighted .lang-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* Empty search state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-top: 1rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed rgba(139, 92, 246, 0.4);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Click heart burst particles */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.15rem;
+      animation: burstOut 0.85s ease-out forwards;
+      user-select: none;
+    }
+
+    @keyframes burstOut {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.8rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #5b5280;
+    }
+
+    footer span {
+      background: linear-gradient(90deg, #7c3aed, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.25rem 0.85rem 3rem;
+      }
+      .hero {
+        padding: 1.65rem 1.1rem 1.5rem;
+        border-radius: 24px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+        gap: 1rem 0.8rem;
+      }
+      .love-card {
+        min-height: 108px;
+        padding: 1.45rem 0.85rem 1.15rem;
+        border-radius: 18px;
+      }
+      .phrase {
+        font-size: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-orb, .bg-heart, .hero-emblem, .burst-heart {
+        animation: none !important;
+      }
+      .love-card, .lang-tooltip {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-emblem" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b5cf6" />
+              <stop offset="50%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGrad)"/>
+        </svg>
+      </div>
+      <h1>I Love You, Mahi</h1>
+      <p class="hero-subtitle">
+        Written in 100 languages from around the world. Hover over any card to see which language it is, or click for a little burst of hearts.
+      </p>
+      <div class="pill-row">
+        <span class="badge-count" id="countBadge">💜 100 Languages</span>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Find a language or phrase..." aria-label="Search languages" />
+        </div>
+        <button type="button" class="btn-surprise" id="surpriseBtn">✨ Surprise Me</button>
+      </div>
+    </header>
+
+    <section class="cards-grid" id="cardsGrid" aria-label="I love you Mahi in 100 languages"></section>
+    <div class="empty-state" id="emptyState">No matching language found — try another search! 💜</div>
+
+    <footer>
+      Made with endless <span>purple &amp; blue</span> love for <span>Mahi</span> 💙💜
+    </footer>
+  </main>
+
+  <script>
+    const translations = [
+      { lang: "English", text: "I love you, Mahi" },
+      { lang: "Hindi", text: "मैं तुमसे प्यार करता हूँ, माही" },
+      { lang: "Spanish", text: "Te amo, Mahi" },
+      { lang: "French", text: "Je t'aime, Mahi" },
+      { lang: "German", text: "Ich liebe dich, Mahi" },
+      { lang: "Italian", text: "Ti amo, Mahi" },
+      { lang: "Portuguese", text: "Eu te amo, Mahi" },
+      { lang: "Russian", text: "Я люблю тебя, Махи" },
+      { lang: "Japanese", text: "愛してるよ、マヒ" },
+      { lang: "Korean", text: "사랑해, 마히" },
+      { lang: "Mandarin Chinese", text: "我爱你，Mahi" },
+      { lang: "Arabic", text: "أحبك يا ماهي" },
+      { lang: "Bengali", text: "আমি তোমায় ভালোবাসি, মাহি" },
+      { lang: "Punjabi", text: "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ, ਮਾਹੀ" },
+      { lang: "Urdu", text: "میں تم سے پیار کرتا ہوں، ماہی" },
+      { lang: "Marathi", text: "मी तुझ्यावर प्रेम करतो, माही" },
+      { lang: "Telugu", text: "నేను నిన్ను ప్రేమిస్తున్నాను, మాహి" },
+      { lang: "Tamil", text: "நான் உன்னை காதலிக்கிறேன், மாஹி" },
+      { lang: "Gujarati", text: "હું તને પ્રેમ કરું છું, માહી" },
+      { lang: "Kannada", text: "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ, ಮಾಹಿ" },
+      { lang: "Malayalam", text: "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു, മാഹി" },
+      { lang: "Odia", text: "ମୁଁ ତୁମକୁ ଭଲପାଏ, ମାହି" },
+      { lang: "Assamese", text: "মই তোমাক ভাল পাওঁ, মাহি" },
+      { lang: "Nepali", text: "म तिमीलाई माया गर्छु, माही" },
+      { lang: "Sanskrit", text: "अहं त्वां स्निह्यामि, माहि" },
+      { lang: "Turkish", text: "Seni seviyorum, Mahi" },
+      { lang: "Dutch", text: "Ik hou van jou, Mahi" },
+      { lang: "Polish", text: "Kocham cię, Mahi" },
+      { lang: "Swedish", text: "Jag älskar dig, Mahi" },
+      { lang: "Norwegian", text: "Jeg elsker deg, Mahi" },
+      { lang: "Danish", text: "Jeg elsker dig, Mahi" },
+      { lang: "Finnish", text: "Minä rakastan sinua, Mahi" },
+      { lang: "Greek", text: "Σ' αγαπώ, Mahi" },
+      { lang: "Czech", text: "Miluji tě, Mahi" },
+      { lang: "Slovak", text: "Ľúbim ťa, Mahi" },
+      { lang: "Hungarian", text: "Szeretlek, Mahi" },
+      { lang: "Romanian", text: "Te iubesc, Mahi" },
+      { lang: "Bulgarian", text: "Обичам те, Махи" },
+      { lang: "Croatian", text: "Volim te, Mahi" },
+      { lang: "Serbian", text: "Волим те, Махи" },
+      { lang: "Slovenian", text: "Ljubim te, Mahi" },
+      { lang: "Ukrainian", text: "Я тебе кохаю, Махі" },
+      { lang: "Belarusian", text: "Я цябе кахаю, Махі" },
+      { lang: "Lithuanian", text: "Aš tave myliu, Mahi" },
+      { lang: "Latvian", text: "Es tevi mīlu, Mahi" },
+      { lang: "Estonian", text: "Ma armastan sind, Mahi" },
+      { lang: "Icelandic", text: "Ég elska þig, Mahi" },
+      { lang: "Irish", text: "Tá grá agam duit, Mahi" },
+      { lang: "Scottish Gaelic", text: "Tha gaol agam ort, Mahi" },
+      { lang: "Welsh", text: "Rwy'n dy garu di, Mahi" },
+      { lang: "Catalan", text: "T'estimo, Mahi" },
+      { lang: "Basque", text: "Maite zaitut, Mahi" },
+      { lang: "Galician", text: "Quérote, Mahi" },
+      { lang: "Maltese", text: "Inħobbok, Mahi" },
+      { lang: "Albanian", text: "Të dua, Mahi" },
+      { lang: "Bosnian", text: "Volim te, Mahi" },
+      { lang: "Macedonian", text: "Те сакам, Махи" },
+      { lang: "Georgian", text: "მიყვარხარ, მაჰი" },
+      { lang: "Armenian", text: "Ես քեզ սիրում եմ, Մահի" },
+      { lang: "Azerbaijani", text: "Mən səni sevirəm, Mahi" },
+      { lang: "Kazakh", text: "Мен сені жақсы көремін, Махи" },
+      { lang: "Uzbek", text: "Men seni sevaman, Mahi" },
+      { lang: "Persian (Farsi)", text: "دوستت دارم، ماهی" },
+      { lang: "Pashto", text: "زه تا سره مینه لرم، ماهي" },
+      { lang: "Kurdish (Kurmanji)", text: "Ez te hez dikim, Mahi" },
+      { lang: "Hebrew", text: "אני אוהב אותך, מאהי" },
+      { lang: "Thai", text: "ฉันรักคุณ, Mahi" },
+      { lang: "Vietnamese", text: "Anh yêu em, Mahi" },
+      { lang: "Indonesian", text: "Aku cinta kamu, Mahi" },
+      { lang: "Malay", text: "Saya cinta padamu, Mahi" },
+      { lang: "Filipino (Tagalog)", text: "Mahal kita, Mahi" },
+      { lang: "Cebuano", text: "Gihigugma tika, Mahi" },
+      { lang: "Javanese", text: "Aku tresna marang sliramu, Mahi" },
+      { lang: "Sundanese", text: "Abdi bogoh ka anjeun, Mahi" },
+      { lang: "Burmese", text: "ချစ်တယ်, Mahi" },
+      { lang: "Khmer", text: "ខ្ញុំស្រឡាញ់អ្នក, Mahi" },
+      { lang: "Lao", text: "ຂ້ອຍຮັກເຈົ້າ, Mahi" },
+      { lang: "Sinhala", text: "මම ඔයාට ආදරෙයි, මාහි" },
+      { lang: "Mongolian", text: "Би чамд хайртай, Махи" },
+      { lang: "Tibetan", text: "ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད།, Mahi" },
+      { lang: "Swahili", text: "Nakupenda, Mahi" },
+      { lang: "Amharic", text: "እወድሻለሁ, ማሂ" },
+      { lang: "Somali", text: "Waan ku jeclahay, Mahi" },
+      { lang: "Hausa", text: "Ina son ki, Mahi" },
+      { lang: "Yoruba", text: "Mo nifẹ rẹ, Mahi" },
+      { lang: "Igbo", text: "A hụrụ m gị n'anya, Mahi" },
+      { lang: "Zulu", text: "Ngiyakuthanda, Mahi" },
+      { lang: "Xhosa", text: "Ndiyakuthanda, Mahi" },
+      { lang: "Afrikaans", text: "Ek is lief vir jou, Mahi" },
+      { lang: "Malagasy", text: "Tiako ianao, Mahi" },
+      { lang: "Māori", text: "Aroha ana ahau ki a koe, Mahi" },
+      { lang: "Hawaiian", text: "Aloha wau iā ʻoe, Mahi" },
+      { lang: "Samoan", text: "Ou te alofa ia te oe, Mahi" },
+      { lang: "Tahitian", text: "Ua here vau ia oe, Mahi" },
+      { lang: "Esperanto", text: "Mi amas vin, Mahi" },
+      { lang: "Latin", text: "Te amo, Mahi" },
+      { lang: "Haitian Creole", text: "Mwen renmen ou, Mahi" },
+      { lang: "Luxembourgish", text: "Ech hunn dech gär, Mahi" },
+      { lang: "Corsican", text: "Ti tengu caru, Mahi" },
+      { lang: "Hmong", text: "Kuv hlub koj, Mahi" }
+    ];
+
+    const grid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const countBadge = document.getElementById("countBadge");
+    const emptyState = document.getElementById("emptyState");
+    const surpriseBtn = document.getElementById("surpriseBtn");
+    const floatingHearts = document.getElementById("floatingHearts");
+
+    let highlightTimer = null;
+
+    function spawnHeartBurst(x, y) {
+      const icons = ["💜", "💙", "🩵", "✨", "💫"];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-heart";
+        el.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
+        const dist = 36 + Math.random() * 44;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--dy", Math.sin(angle) * dist - 14 + "px");
+        el.style.setProperty("--rot", (Math.random() * 40 - 20) + "deg");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 880);
+      }
+    }
+
+    function renderCards(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = translations
+        .map((item, idx) => ({ ...item, num: idx + 1 }))
+        .filter(item =>
+          !q ||
+          item.lang.toLowerCase().includes(q) ||
+          item.text.toLowerCase().includes(q)
+        );
+
+      countBadge.textContent = filtered.length === translations.length
+        ? "💜 100 Languages"
+        : `💜 ${filtered.length} of 100`;
+
+      emptyState.classList.toggle("visible", filtered.length === 0);
+
+      const frag = document.createDocumentFragment();
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "love-card";
+        card.tabIndex = 0;
+        card.setAttribute("aria-label", `${item.text} (${item.lang})`);
+
+        const tooltip = document.createElement("span");
+        tooltip.className = "lang-tooltip";
+        tooltip.textContent = `💜 ${item.lang}`;
+
+        const numTag = document.createElement("span");
+        numTag.className = "card-index";
+        numTag.textContent = `#${String(item.num).padStart(2, "0")}`;
+
+        const heart = document.createElement("span");
+        heart.className = "card-heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = item.num % 2 === 0 ? "💙" : "💜";
+
+        const phrase = document.createElement("p");
+        phrase.className = "phrase";
+        phrase.textContent = item.text;
+
+        card.append(tooltip, numTag, heart, phrase);
+
+        card.addEventListener("click", (e) => {
+          spawnHeartBurst(e.clientX, e.clientY);
+          document.querySelectorAll(".love-card.is-highlighted").forEach(c => {
+            if (c !== card) c.classList.remove("is-highlighted");
+          });
+          card.classList.toggle("is-highlighted");
+        });
+
+        frag.appendChild(card);
+      });
+
+      grid.appendChild(frag);
+    }
+
+    function initFloatingHearts() {
+      const symbols = ["💜", "💙", "🩵", "✦", "♡"];
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement("span");
+        h.className = "bg-heart";
+        h.textContent = symbols[i % symbols.length];
+        h.style.left = (Math.random() * 96 + 2) + "%";
+        h.style.fontSize = (0.85 + Math.random() * 0.85) + "rem";
+        h.style.animationDuration = (11 + Math.random() * 12) + "s";
+        h.style.animationDelay = (-Math.random() * 18) + "s";
+        floatingHearts.appendChild(h);
+      }
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      renderCards(e.target.value);
+    });
+
+    surpriseBtn.addEventListener("click", () => {
+      if (searchInput.value.trim() !== "") {
+        searchInput.value = "";
+        renderCards("");
+      }
+      const cards = grid.querySelectorAll(".love-card");
+      if (!cards.length) return;
+      cards.forEach(c => c.classList.remove("is-highlighted"));
+      const picked = cards[Math.floor(Math.random() * cards.length)];
+      picked.scrollIntoView({ behavior: "smooth", block: "center" });
+      picked.classList.add("is-highlighted");
+      const rect = picked.getBoundingClientRect();
+      setTimeout(() => {
+        const r = picked.getBoundingClientRect();
+        spawnHeartBurst(r.left + r.width / 2, r.top + r.height / 2);
+      }, 320);
+      if (highlightTimer) clearTimeout(highlightTimer);
+      highlightTimer = setTimeout(() => {
+        picked.classList.remove("is-highlighted");
+      }, 3600);
+    });
+
+    initFloatingHearts();
+    renderCards();
+  </script>
+</body>
+</html>
